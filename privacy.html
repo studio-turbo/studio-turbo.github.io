@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Turbo privacy policy</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="favicon.png" alt="" width="24" height="24">Studio Turbo</a>
+    <nav><a href="./">Home</a><a href="./#pricing">Pricing</a></nav>
+  </header>
+  <section class="wrap doc-head">
+    <h1>Privacy policy</h1>
+    <p class="lede">Last updated 8 December 2026. Short version: Studio Turbo collects nothing about you or your chats.</p>
+  </section>
+
+  <main class="wrap doc">
+    <p>Studio Turbo is a browser extension that makes long chats on aistudio.google.com faster. This page explains exactly what it does with data.</p>
+
+    <h2>What the extension does on AI Studio</h2>
+    <p>On aistudio.google.com, the extension adds CSS classes and styles to chat messages already on the page so the browser can skip drawing off-screen messages, and optionally hides older messages. It does not read, store, copy or send the content of your chats. It does not send requests to Google or anyone else from that page, and it does not interact with your Google account.</p>
+
+    <h2>What is stored on your computer</h2>
+    <p>The extension uses your browser's local extension storage (<code>chrome.storage.local</code>) for:</p>
+    <ul>
+      <li>your settings (Turbo mode on/off, hide older messages on/off, how many messages to keep);</li>
+      <li>the date your free trial started;</li>
+      <li>if you buy Pro: your license key, its activation ID, whether it is valid, and when it was last checked.</li>
+    </ul>
+    <p>This data stays in your browser. It is removed when you uninstall the extension.</p>
+
+    <h2>License checks</h2>
+    <p>If you enter a Pro license key, the extension sends that key, together with our store's ID and a fixed label ("Studio Turbo (browser extension)"), to Polar's license API (api.polar.sh) to activate it. It re-checks the key about once a week, and tells Polar when you remove the key. Polar receives your IP address as part of any internet request. Nothing else is sent: no chat content, no browsing data, no identifiers.</p>
+
+    <h2>Purchases</h2>
+    <p>Purchases are handled by <a href="https://polar.sh">Polar</a>, our merchant of record, which processes payments through Stripe. The details you enter at checkout (such as your email address and payment details) go to Polar and are governed by <a href="https://polar.sh/legal/privacy-policy">Polar's privacy policy</a>. We receive order details from Polar (such as your email address and the license key issued) so we can provide support and refunds. We don't sell or share them.</p>
+
+    <h2>What we don't do</h2>
+    <ul>
+      <li>No analytics, tracking, telemetry or ads.</li>
+      <li>No selling or sharing of data.</li>
+      <li>No remote code: everything the extension runs ships inside it.</li>
+    </ul>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><b>storage</b>: to save the settings and license data listed above.</li>
+      <li><b>Access to aistudio.google.com</b>: to apply the speed-ups on chat pages.</li>
+      <li><b>Access to api.polar.sh</b>: for the license checks described above (from the extension's popup only).</li>
+    </ul>
+
+    <h2>Changes and contact</h2>
+    <p>If this policy changes, the new version will be posted on this page with a new date. Questions: <a href="mailto:marcieincorporated@gmail.com">marcieincorporated@gmail.com</a>.</p>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Support: <a href="mailto:marcieincorporated@gmail.com">marcieincorporated@gmail.com</a> · <a href="privacy.html">Privacy policy</a></p>
+      <p>Not affiliated with Google. Google AI Studio is a trademark of Google LLC.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Turbo</title>
+  <meta name="description" content="A Chrome extension that removes the typing lag and choppy scrolling in long Google AI Studio chats. Not affiliated with Google.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="favicon.png" alt="" width="24" height="24">Studio Turbo</a>
+    <nav>
+      <a class="hide-sm" href="#demo">Demo</a>
+      <a class="hide-sm" href="#numbers">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <h1>Long AI Studio chats, without the lag.</h1>
+      <p class="lede">Once a chat gets long, every keystroke takes a beat to appear and replies stutter as they stream. Studio Turbo is a small Chrome extension that makes long chats feel instant again.</p>
+      <div class="actions">
+        <a class="btn" href="https://chromewebstore.google.com/detail/studio-turbo/cjeahlgdifnajmjfifimjlikmedaoank">Add to Chrome, free</a>
+        <span class="note">Includes a 7-day Pro trial, no card. Pro is $6.99 once, no subscription.</span>
+      </div>
+
+      <div class="race" aria-label="The same sentence typed at 363 ms and at about 50 ms per keystroke">
+        <div class="lane slow">
+          <div class="who"><strong>No extension</strong><span>363 ms per key</span></div>
+          <div class="box"><span class="typed" data-ms="363"></span><span class="caret"></span></div>
+          <div class="time" data-time>0.0 s</div>
+        </div>
+        <div class="lane fast">
+          <div class="who"><strong>Studio Turbo Pro</strong><span>~50 ms per key</span></div>
+          <div class="box"><span class="typed" data-ms="50"></span><span class="caret"></span></div>
+          <div class="time" data-time>0.0 s</div>
+        </div>
+      </div>
+      <p class="note race-caption">The same prompt in the same long chat, at the median keystroke delays we measured in Chrome, shown in real time.</p>
+    </section>
+
+    <section class="section demo" id="demo">
+      <div class="wrap">
+        <h2>See the lag, then see it gone.</h2>
+        <div class="video-frame">
+          <video controls muted playsinline preload="none" poster="demo-poster.jpg" width="1920" height="1080">
+            <source src="demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="note">46 seconds, no sound. Real footage of a 264k-token chat without the extension, then an animation at the delays we measured in Chrome.</p>
+      </div>
+    </section>
+
+    <section class="section" id="numbers">
+      <div class="wrap numbers">
+        <div>
+          <h2>Pro cuts the delay on every keystroke from 363 ms to about 50.</h2>
+          <ul class="bars">
+            <li><span>No extension</span><span class="val">363 ms</span><span class="track"><span class="fill" style="width:100%"></span></span></li>
+            <li><span>Free: hide older messages</span><span class="val">225 ms</span><span class="track"><span class="fill" style="width:62%"></span></span></li>
+            <li class="pro"><span>Pro: Turbo mode, nothing hidden</span><span class="val">55 ms</span><span class="track"><span class="fill" style="width:15%"></span></span></li>
+          </ul>
+          <p class="note">Median delay per keystroke in Chrome, on a 58-turn chat of roughly 150k–200k tokens. Pro with older messages also hidden: 46 ms. While replies stream, Pro also cut long freezes by 72%. Your numbers depend on your chat and computer.</p>
+        </div>
+        <div class="why">
+          <h3>Why long chats get slow</h3>
+          <p>On almost every keystroke, your browser lays out the whole conversation again, including the hundreds of messages you can't see. The longer the chat, the longer each key waits.</p>
+          <p>Studio Turbo tells the browser to skip messages far off-screen. Nothing is deleted and nothing leaves your computer. Messages near the screen are drawn ahead of time, so scrolling stays smooth and Ctrl+F still finds everything.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <h2>Free makes it faster. Pro makes it fast without hiding anything.</h2>
+        <div class="plans">
+          <div class="plan">
+            <h3>Free</h3>
+            <div class="price">$0</div>
+            <div class="price-note">Forever</div>
+            <ul>
+              <li>Hide older messages (keep the last 10, or any number you choose)</li>
+              <li>A "Show older messages" button</li>
+              <li>AI Studio's side dots still jump to hidden messages</li>
+            </ul>
+            <p class="status"><a href="https://chromewebstore.google.com/detail/studio-turbo/cjeahlgdifnajmjfifimjlikmedaoank">Get it on the Chrome Web Store</a></p>
+          </div>
+          <div class="plan pro">
+            <h3>Pro</h3>
+            <div class="price">$6.99</div>
+            <div class="price-note">One-time, no subscription</div>
+            <ul>
+              <li><b>Turbo mode:</b> up to ~8x faster typing</li>
+              <li>Smoother streaming replies and scrolling</li>
+              <li>Nothing hidden, so Ctrl+F finds every message</li>
+              <li>Everything in Free. One key works in up to 3 browsers.</li>
+            </ul>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_GvARwbRUBZgVO15ImxBv14huufeUNzmesUOKc3fv205">Buy Pro, $6.99</a>
+            <p class="status buy-note">Install the free extension first. Your license key arrives by email.</p>
+          </div>
+        </div>
+        <p class="note pricing-note">Every new install gets a 7-day Pro trial, no card needed. Payments and license keys are handled by Polar, our merchant of record.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="qa">
+          <div><h3>Does it read or send my chats?</h3><p>No. It only changes how the page is drawn in your browser. No data collection, no analytics. Its only network request is checking your license key with Polar when you activate Pro, plus a weekly re-check. See the <a href="privacy.html">privacy policy</a>.</p></div>
+          <div><h3>Does it change anything in my Google account?</h3><p>No. It never clicks, types or sends anything for you, and never touches your account or chat data.</p></div>
+          <div><h3>Which browsers?</h3><p>Chrome and other Chromium browsers like Edge and Brave. Firefox is planned.</p></div>
+          <div><h3>What happens when the trial ends?</h3><p>Turbo mode switches off and you keep the Free features. Buy Pro anytime to turn it back on.</p></div>
+          <div><h3>Refunds?</h3><p>You can try Pro free for 7 days before buying, so purchases are final. If Pro doesn't work for you because of a bug we can't fix, email us within 14 days of purchase for a full refund.</p></div>
+          <div><h3>Is this made by Google?</h3><p>No. Studio Turbo is independent and is not affiliated with, endorsed by, or sponsored by Google.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Support: <a href="mailto:marcieincorporated@gmail.com">marcieincorporated@gmail.com</a> · <a href="privacy.html">Privacy policy</a></p>
+      <p>Not affiliated with Google. Google AI Studio is a trademark of Google LLC.</p>
+    </div>
+  </footer>
+
+  <script>
+  {
+    const SENTENCE = 'Continue with the next chapter, just as long.';
+    const lanes = [...document.querySelectorAll('.lane')].map(l => ({
+      typed: l.querySelector('.typed'),
+      time: l.querySelector('[data-time]'),
+      ms: Number(l.querySelector('.typed').dataset.ms),
+    }));
+    const total = Math.max(...lanes.map(l => l.ms)) * SENTENCE.length;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const l of lanes) {
+        l.typed.textContent = SENTENCE;
+        l.time.textContent = (l.ms * SENTENCE.length / 1000).toFixed(1) + ' s';
+      }
+    } else {
+      let start = 0;
+      const tick = (now) => {
+        if (!start) start = now;
+        const t = now - start;
+        for (const l of lanes) {
+          const n = Math.min(SENTENCE.length, Math.floor(t / l.ms));
+          if (l.typed.textContent.length !== n) l.typed.textContent = SENTENCE.slice(0, n);
+          l.time.textContent = (Math.min(t, l.ms * SENTENCE.length) / 1000).toFixed(1) + ' s';
+        }
+        if (t > total + 2500) start = now;   // short pause, then race again
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }
+  </script>
+</body>
+</html>

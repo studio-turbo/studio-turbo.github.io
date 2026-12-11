@@ -1,0 +1,228 @@
+/* Studio Turbo site. Rules (owner's UI reference):
+   - hierarchy: one headline + one primary button per screen, everything else quieter
+   - whitespace: generous section spacing (128px desktop)
+   - 8-point grid: every margin/padding/gap is a multiple of 8 (4 only for hairline nudges)
+   - type scale 1.25, max 5 sizes per viewport: 13 / 16 / 20 / 31 / 49 (phone: 13 / 16 / 20 / 25 / 39)
+   - one accent colour (emerald), used ONLY for actions; everything else neutral
+   - contrast: all text >= 4.5:1 (accent #007f53 with white text = 5.05:1; dark #34d399 with dark text = 9.8:1)
+   - restraint: no coloured blocks; the only decoration is the ambient layer below (faint grid patches +
+     slow green glows, same look as the demo video), always behind content and never on text
+   - affordance: buttons are filled, rounded, with hover + pressed states (150ms ease-out) */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0f1210);
+  --ink: light-dark(#111312, #e8ebe9);
+  --muted: light-dark(#5b615e, #a4aba7);
+  --line: light-dark(#e3e6e4, #2a302d);
+  --surface: light-dark(#f5f6f5, #171b19);
+  --quiet-bar: light-dark(#cfd4d1, #3a423e);
+  --accent: light-dark(#007f53, #34d399);
+  --accent-hover: light-dark(#006a45, #5ee0ad);
+  --on-accent: light-dark(#ffffff, #0f1210);
+  --grid-line: light-dark(rgba(17, 19, 18, 0.07), rgba(232, 235, 233, 0.07));
+  --glow-1: light-dark(rgba(0, 127, 83, 0.16), rgba(52, 211, 153, 0.15));
+  --glow-2: light-dark(rgba(14, 116, 144, 0.10), rgba(14, 116, 144, 0.18));
+
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px; --s12: 96px; --s16: 128px;
+  --t-sm: 13px; --t-base: 16px; --t-md: 20px; --t-lg: 31px; --t-xl: 49px;
+  --radius: 8px;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--t-base)/1.5 "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip;
+}
+a { color: inherit; text-underline-offset: 4px; }
+img { max-width: 100%; }
+p { margin: 0 0 var(--s2); max-width: 36em; }
+ul, ol { margin: 0 0 var(--s2); padding-left: var(--s3); }
+li { margin: 0 0 var(--s1); }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(5vw, var(--s2)); }
+
+/* ---------- header ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding-block: var(--s3); }
+.brand { display: inline-flex; align-items: center; gap: var(--s1); font-size: var(--t-base); font-weight: 700; text-decoration: none; }
+.brand img { display: block; border-radius: 6px; }
+.top nav { display: flex; gap: var(--s3); }
+.top nav a { color: var(--muted); text-decoration: none; font-size: var(--t-base); }
+.top nav a:hover { color: var(--ink); }
+
+/* ---------- type ---------- */
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+h1 { font-size: var(--t-xl); line-height: 1.05; max-width: 14em; margin-left: -0.04em; /* optical: big glyphs' side bearing */ }
+h2 { font-size: var(--t-lg); line-height: 1.15; max-width: 22em; margin-left: -0.02em; }
+h3 { font-size: var(--t-md); line-height: 1.3; letter-spacing: -0.01em; font-weight: 700; }
+.lede { font-size: var(--t-md); color: var(--muted); max-width: 32em; }
+.note { font-size: var(--t-sm); color: var(--muted); }
+
+/* ---------- buttons (the only coloured things) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--s3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn:active { transform: translateY(1px) scale(0.98); }
+.soon { display: inline-flex; align-items: center; gap: var(--s1); min-height: 40px; padding: 0 var(--s2); border-radius: 999px; background: var(--surface); color: var(--muted); font-weight: 700; cursor: default; }  /* a status, not an action: neutral pill, no border */
+.soon::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--quiet-bar); }
+.btn:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- hero ---------- */
+.hero { padding-block: var(--s12) var(--s8); }
+.hero .lede { margin-top: var(--s3); margin-bottom: var(--s4); }
+.hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+
+/* the typing race: the one picture */
+.race { margin-top: var(--s8); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: var(--s1) var(--s3); }
+.lane { display: grid; grid-template-columns: 200px minmax(0, 1fr) 88px; align-items: center; gap: var(--s3); padding-block: var(--s3); }
+.lane + .lane { border-top: 1px solid var(--line); }
+.who strong { display: block; font-weight: 700; }
+.who span { font-size: var(--t-sm); color: var(--muted); }
+.box { display: flex; align-items: center; min-height: 48px; padding: 0 var(--s2); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); white-space: nowrap; overflow: hidden; }
+.box .typed { overflow: hidden; }
+.box .caret { flex: none; width: 2px; height: 20px; margin-left: 2px; background: var(--ink); animation: blink 1s steps(1) infinite; }
+.time { text-align: right; font-size: var(--t-md); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lane.slow .time { color: var(--muted); font-weight: 700; }
+.race-caption { margin: var(--s2) 0 0; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- sections ---------- */
+.section { padding-block: var(--s16); border-top: 1px solid var(--line); }
+.section > .wrap > h2 { margin-bottom: var(--s6); }
+
+/* numbers */
+.numbers { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s12); align-items: start; }
+.numbers h2 { margin-bottom: var(--s6); }
+.bars { list-style: none; margin: 0 0 var(--s3); padding: 0; }
+.bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s2); margin-bottom: var(--s3); }
+.bars .val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bars .track { display: block; grid-column: 1 / -1; height: 24px; border-radius: 4px; background: var(--surface); overflow: hidden; }
+.bars .fill { display: block; height: 100%; border-radius: 4px; background: var(--quiet-bar); }
+.bars li.pro .fill { background: var(--ink); }
+.bars li.pro { font-weight: 700; }
+.why h3 { margin-bottom: var(--s2); }
+.why p { color: var(--muted); }
+
+/* pricing */
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.plan { display: flex; flex-direction: column; padding: var(--s4); border: 1px solid var(--line); border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }  /* frosted: ambient light stays behind the text */
+.plan.pro { border: 2px solid var(--ink); padding: calc(var(--s4) - 1px); }
+.price { margin: var(--s2) 0 0; font-size: var(--t-xl); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.price-note { margin: var(--s1) 0 var(--s3); color: var(--muted); }
+.plan ul { margin-bottom: var(--s4); }
+.plan .btn, .plan .status { margin-top: auto; }
+.plan .btn { align-self: flex-start; }
+.status { color: var(--muted); }
+.plan .btn + .buy-note { margin-top: var(--s1); font-size: var(--t-sm); }
+.pricing-note { margin-top: var(--s3); }
+
+/* faq */
+.qa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s8); }
+.qa h3 { margin-bottom: var(--s1); }
+.qa p { margin: 0; color: var(--muted); }
+
+/* footer */
+.foot { border-top: 1px solid var(--line); padding-block: var(--s6); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); }
+.foot p { margin: 0; font-size: var(--t-sm); color: var(--muted); max-width: none; }
+
+/* ---------- document pages (privacy, thanks) ---------- */
+.doc-head { padding-block: var(--s8) var(--s6); }
+.doc-head .lede { margin-top: var(--s2); margin-bottom: 0; }
+.doc { padding-bottom: var(--s12); }
+.doc h2 { font-size: var(--t-md); letter-spacing: -0.01em; margin: var(--s6) 0 var(--s2); }
+.doc h2:first-child { margin-top: 0; }
+.doc p, .doc li { max-width: 40em; }
+.doc code { font-size: var(--t-sm); }
+.steps { max-width: 40em; margin: 0; padding: var(--s3) var(--s3) var(--s2) var(--s6); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+
+/* ---------- ambient layer: grid patches + green glows (like the demo video) ----------
+   Decorative pseudo-elements behind each section's content (z-index -1 inside an isolated
+   stacking context). They break out of .wrap to full width; body has overflow-x: clip. */
+.hero, .demo, #pricing { position: relative; isolation: isolate; }
+.hero::before, .demo::before, #pricing::before,
+.hero::after, .demo::after, #pricing::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+}
+/* grids: 48px squares, faded out with a radial mask so they appear in patches */
+.hero::before, .demo::before, #pricing::before {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.hero::before {
+  inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%);
+  -webkit-mask-image: radial-gradient(ellipse 45% 60% at 82% 18%, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse 45% 60% at 82% 18%, #000 20%, transparent 75%);
+}
+.demo::before {
+  inset: 0;
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 55%, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse 80% 75% at 50% 55%, #000 30%, transparent 75%);
+}
+#pricing::before {
+  inset: 0;
+  -webkit-mask-image: radial-gradient(ellipse 35% 50% at 12% 70%, #000 15%, transparent 70%);
+          mask-image: radial-gradient(ellipse 35% 50% at 12% 70%, #000 15%, transparent 70%);
+}
+/* glows: big blurred radial blobs that drift slowly */
+.hero::after, .demo::after, #pricing::after {
+  width: 900px; height: 900px; border-radius: 50%; filter: blur(40px);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.hero::after { top: -420px; left: -260px; background: radial-gradient(circle, var(--glow-1), transparent 62%); }
+.demo::after {
+  width: 1100px; height: 700px; left: 50%; top: 30%; margin-left: -550px;
+  background: radial-gradient(ellipse, var(--glow-1), transparent 65%); animation-duration: 26s;
+}
+#pricing::after { right: -320px; top: 10%; background: radial-gradient(circle, var(--glow-2), transparent 62%); animation-direction: alternate-reverse; }
+@keyframes drift { to { transform: translate(60px, 40px) scale(1.06); } }
+
+/* ---------- demo video ---------- */
+.video-frame {
+  border-radius: 16px; overflow: hidden; background: #0a0d0c; border: 1px solid var(--line);
+  box-shadow: 0 40px 100px -40px var(--glow-1), 0 24px 48px -32px rgba(0, 0, 0, 0.35);
+}
+.video-frame video { display: block; width: 100%; height: auto; }
+.demo .note { margin: var(--s3) 0 0; }
+
+/* ---------- phone ---------- */
+@media (max-width: 760px) {
+  :root { --t-lg: 25px; --t-xl: 39px; }
+  .hero { padding-block: var(--s8) var(--s6); }
+  .section { padding-block: var(--s12); }
+  .numbers, .plans, .qa { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .lane { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); }
+  .lane .box { grid-column: 1 / -1; grid-row: 2; }
+  .race { padding-inline: var(--s2); }
+  .top nav a.hide-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .box .caret { animation: none; }
+  .btn { transition: none; }
+  .hero::after, .demo::after, #pricing::after { animation: none; }
+}
